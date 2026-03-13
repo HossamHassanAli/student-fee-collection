@@ -1,0 +1,307 @@
+{
+  "info": {
+    "name": "Student Fee Collection APIs",
+    "description": "Postman collection for Student Fee Collection Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "student_service_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "fee_service_url",
+      "value": "http://localhost:8082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Student Service",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studentName\": \"John Doe\",\n    \"grade\": \"10th\",\n    \"mobileNumber\": \"9876543210\",\n    \"schoolName\": \"Springfield High School\"\n}"
+            },
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students"]
+            },
+            "description": "Creates a new student record"
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students"]
+            },
+            "description": "Retrieves all students"
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/1",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "1"]
+            },
+            "description": "Retrieves a student by ID"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studentName\": \"John Doe Updated\",\n    \"grade\": \"11th\",\n    \"mobileNumber\": \"9876543210\",\n    \"schoolName\": \"Springfield High School\"\n}"
+            },
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/1",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "1"]
+            },
+            "description": "Updates an existing student"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/1",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "1"]
+            },
+            "description": "Deletes a student by ID"
+          }
+        },
+        {
+          "name": "Search Students by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/search?name=John",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "John"
+                }
+              ]
+            },
+            "description": "Searches students by name (partial match)"
+          }
+        },
+        {
+          "name": "Get Students by School",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/school/Springfield High School",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "school", "Springfield High School"]
+            },
+            "description": "Gets all students from a specific school"
+          }
+        },
+        {
+          "name": "Get Students by Grade",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/api/v1/students/grade/10th",
+              "host": ["{{student_service_url}}"],
+              "path": ["api", "v1", "students", "grade", "10th"]
+            },
+            "description": "Gets all students in a specific grade"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fee Service",
+      "item": [
+        {
+          "name": "Collect Fee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"studentId\": 1,\n    \"feeType\": \"Tuition Fee\",\n    \"amount\": 5000.00,\n    \"paymentMode\": \"CASH\",\n    \"academicYear\": \"2025-2026\",\n    \"remarks\": \"First installment\"\n}"
+            },
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/fees/collect",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "fees", "collect"]
+            },
+            "description": "Collects fee from a student and generates a receipt"
+          }
+        },
+        {
+          "name": "Get Total Fees Paid",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/fees/student/1/total?academicYear=2025-2026",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "fees", "student", "1", "total"],
+              "query": [
+                {
+                  "key": "academicYear",
+                  "value": "2025-2026"
+                }
+              ]
+            },
+            "description": "Gets total fees paid by a student for an academic year"
+          }
+        },
+        {
+          "name": "Get All Receipts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts"]
+            },
+            "description": "Retrieves all fee receipts"
+          }
+        },
+        {
+          "name": "Get Receipt by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts/1",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts", "1"]
+            },
+            "description": "Retrieves a receipt by ID"
+          }
+        },
+        {
+          "name": "Get Receipt by Number",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts/number/RCP-2025-00001",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts", "number", "RCP-2025-00001"]
+            },
+            "description": "Retrieves a receipt by receipt number"
+          }
+        },
+        {
+          "name": "Get Receipts by Student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts/student/1",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts", "student", "1"]
+            },
+            "description": "Retrieves all receipts for a specific student"
+          }
+        },
+        {
+          "name": "Get Receipts by Academic Year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts/academic-year/2025-2026",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts", "academic-year", "2025-2026"]
+            },
+            "description": "Retrieves all receipts for a specific academic year"
+          }
+        },
+        {
+          "name": "Get Receipts by Student and Year",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/api/v1/receipts/student/1/year/2025-2026",
+              "host": ["{{fee_service_url}}"],
+              "path": ["api", "v1", "receipts", "student", "1", "year", "2025-2026"]
+            },
+            "description": "Retrieves all receipts for a student in a specific academic year"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "Student Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{student_service_url}}/actuator/health",
+              "host": ["{{student_service_url}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Health check for Student Service"
+          }
+        },
+        {
+          "name": "Fee Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fee_service_url}}/actuator/health",
+              "host": ["{{fee_service_url}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Health check for Fee Service"
+          }
+        }
+      ]
+    }
+  ]
+}
